@@ -16,8 +16,8 @@ const Logo = () => (
     <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 2, md: 1.5 }, textDecoration: 'none' }} component="a" href="/">
         <Box
             sx={{
-                width: { xs: 55, md: 44 },
-                height: { xs: 45, md: 38 },
+                width: { xs: 30, md: 44 },
+                height: { xs: 30, md: 38 },
                 borderRadius: '10px',
                 backgroundColor: '#b52740',
                 display: 'grid',
@@ -28,8 +28,8 @@ const Logo = () => (
         >
             <Box
                 sx={{
-                    width: { xs: 20, md: 14 },
-                    height: { xs: 20, md: 14 },
+                    width: { xs: 13, md: 14 },
+                    height: { xs: 13, md: 14 },
                     borderRadius: '4px',
                     backgroundColor: '#f7f7ff',
                     boxShadow: {
