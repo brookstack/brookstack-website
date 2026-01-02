@@ -42,7 +42,7 @@ const About = () => {
 
                             <Box
                                 component="img"
-                                src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80"
+                                src="/images/engteam.jpg"
                                 alt="Software Architecture and Systems"
                                 sx={{
                                     width: '100%',
@@ -60,7 +60,7 @@ const About = () => {
                                     position: 'absolute',
                                     bottom: -30,
                                     right: { xs: 20, md: -30 },
-                                    backgroundColor: '#b52740',
+                                    backgroundColor: '#B7410E',
                                     color: '#fff',
                                     p: 3,
                                     borderRadius: '16px',
@@ -71,7 +71,7 @@ const About = () => {
                             >
                                 <Typography variant="h4" sx={{ fontWeight: 800, lineHeight: 1 }}>8+</Typography>
                                 <Typography variant="caption" sx={{ textTransform: 'uppercase', fontWeight: 600, letterSpacing: 1 }}>
-                                    Years of Precision
+                                    Years of Software <br/>Engineering Excellence
                                 </Typography>
                             </Box>
                         </Box>
@@ -103,7 +103,7 @@ const About = () => {
                                 }}
                             >
                                 Precision
-                                <Box component="span" sx={{ color: '#b52740' }}> Software.</Box>
+                                <Box component="span" sx={{ color: '#B7410E' }}> Software.</Box>
                             </Typography>
 
                             <Typography variant="body1" sx={{ color: '#5a5a66', fontSize: '1.1rem', lineHeight: 1.8 }}>
@@ -117,7 +117,7 @@ const About = () => {
                                 {points.map((point) => (
                                     <Grid size={{ xs: 12, sm: 6 }} key={point}>
                                         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-                                            <CheckCircleOutlineIcon sx={{ color: '#b52740', fontSize: 20 }} />
+                                            <CheckCircleOutlineIcon sx={{ color: '#B7410E', fontSize: 20 }} />
                                             <Typography variant="body2" sx={{ fontWeight: 600, color: '#1a1a1a' }}>
                                                 {point}
                                             </Typography>
@@ -130,8 +130,8 @@ const About = () => {
                                 <Button
                                     variant="outlined"
                                     sx={{
-                                        borderColor: '#b52740',
-                                        color: '#b52740',
+                                        borderColor: '#B7410E',
+                                        color: '#B7410E',
                                         px: 4,
                                         py: 1.5,
                                         borderRadius: '12px',

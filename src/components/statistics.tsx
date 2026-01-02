@@ -50,7 +50,7 @@ const Statistics = () => {
               <Stack spacing={2} sx={{ textAlign: 'left' }}>
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
                    {stat.icon}
-                   <Divider sx={{ width: 20, borderColor: '#b52740', borderBottomWidth: 2 }} />
+                   <Divider sx={{ width: 20, borderColor: '#B7410E', borderBottomWidth: 2 }} />
                 </Box>
                 
                 <Typography
@@ -69,7 +69,7 @@ const Statistics = () => {
                   variant="subtitle2"
                   sx={{
                     fontWeight: 700,
-                    color: '#b52740', // Brand Crimson
+                    color: '#B7410E', // Brand Crimson
                     textTransform: 'uppercase',
                     letterSpacing: '0.1em',
                   }}

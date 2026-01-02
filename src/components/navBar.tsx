@@ -12,18 +12,33 @@ const navLinks = [
     { name: 'Contact Us', id: 'contact' }
 ];
 
-const Logo = () => (
-    <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 2, md: 1.5 }, textDecoration: 'none' }} component="a" href="/">
+// 1. Pass 'scrolled' as a prop to the Logo
+const Logo = ({ scrolled }: { scrolled: boolean }) => (
+    <Box 
+        sx={{ 
+            display: 'flex', 
+            alignItems: 'center', 
+            gap: { xs: 2, md: 1.5 }, 
+            textDecoration: 'none' 
+        }} 
+        component="a" 
+        href="/"
+    >
+        {/* The Orange Icon Mark */}
         <Box
             sx={{
                 width: { xs: 30, md: 44 },
                 height: { xs: 30, md: 38 },
                 borderRadius: '10px',
-                backgroundColor: '#b52740',
+                backgroundColor: '#B7410E',
                 display: 'grid',
                 placeItems: 'center',
-                boxShadow: '0 4px 12px rgba(181, 39, 64, 0.2)',
-                flexShrink: 0
+                // Increased glow when at the top to make it look "lit"
+                boxShadow: scrolled 
+                    ? '0 4px 12px rgba(183, 65, 14, 0.2)' 
+                    : '0 0 20px rgba(183, 65, 14, 0.5)', 
+                flexShrink: 0,
+                transition: 'all 0.4s ease'
             }}
         >
             <Box
@@ -40,22 +55,36 @@ const Logo = () => (
             />
         </Box>
 
+        {/* The Logo Text Column */}
         <Box sx={{ display: 'flex', flexDirection: 'column', lineHeight: 1.1 }}>
-            <Typography variant="h6" sx={{
-                fontWeight: 800,
-                fontSize: { xs: '1.3rem', md: '1.1rem' },
-                color: '#b52740',
-                letterSpacing: '-0.03em'
-            }}>
+            <Typography 
+                variant="h6" 
+                sx={{
+                    mt: "0.5rem",
+                    fontWeight: 800,
+                    fontSize: { xs: '1.4rem', md: '1.5rem' },
+                    // DYNAMIC COLOR: White at top, Rust when scrolled
+                    color: scrolled ? '#B7410E' : '#ffffff', 
+                    letterSpacing: '-0.03em',
+                    transition: 'color 0.4s ease',
+                    // Sharpness helper: subtle shadow to define edges against image
+                    textShadow: scrolled ? 'none' : '0 2px 8px rgba(0,0,0,0.3)',
+                }}
+            >
                 BROOKSTACK
             </Typography>
-            <Typography variant="caption" sx={{
-                fontSize: { xs: '0.7rem', md: '0.6rem' },
-                fontWeight: 700,
-                color: '#b9a052',
-                letterSpacing: '0.15em',
-                textTransform: 'uppercase'
-            }}>
+            <Typography 
+                variant="caption" 
+                sx={{
+                    fontSize: { xs: '0.7rem', md: '0.6rem' },
+                    fontWeight: 800,
+                    // DYNAMIC COLOR: Muted Gold vs Sharp Gold (#D4AF37)
+                    color: scrolled ? '#b9a052' : '#D4AF37', 
+                    letterSpacing: '0.15em',
+                    textTransform: 'uppercase',
+                    transition: 'color 0.4s ease',
+                }}
+            >
                 TECHNOLOGIES
             </Typography>
         </Box>
@@ -64,6 +93,20 @@ const Logo = () => (
 
 const Navbar = () => {
     const [mobileOpen, setMobileOpen] = useState(false);
+    const [scrolled, setScrolled] = useState(false);
+
+    React.useEffect(() => {
+        const handleNavbarScroll = () => {
+            if (window.scrollY > 20) {
+                setScrolled(true);
+            } else {
+                setScrolled(false);
+            }
+        };
+
+        window.addEventListener('scroll', handleNavbarScroll);
+        return () => window.removeEventListener('scroll', handleNavbarScroll);
+    }, []);
 
     const handleDrawerToggle = () => setMobileOpen(!mobileOpen);
 
@@ -80,12 +123,11 @@ const Navbar = () => {
                 top: offsetPosition,
                 behavior: 'smooth'
             });
-            
+
             setMobileOpen(false);
         }
     };
 
-    // WhatsApp URL
     const whatsappUrl = "https://wa.me/254711927833";
 
     return (
@@ -93,17 +135,18 @@ const Navbar = () => {
             position="fixed"
             elevation={0}
             sx={{
-                backgroundColor: 'rgba(247, 247, 255, 0.85)',
-                backdropFilter: 'blur(12px)',
-                pt: { xs: 0, md: 1 },
+                backgroundColor: scrolled ? 'rgba(255, 255, 255, 0.7)' : 'transparent',
+                backdropFilter: scrolled ? 'blur(16px)' : 'none',
+                borderBottom: scrolled ? '1px solid rgba(0,0,0,0.08)' : 'none',
+                transition: 'all 0.4s ease',
                 zIndex: 1100,
-                borderBottom: '1px solid rgba(0,0,0,0.05)',
+                pt: { xs: 0, md: 1 },
             }}
         >
             <Container maxWidth="lg">
                 <Toolbar disableGutters sx={{ justifyContent: 'space-between', height: { xs: 70, md: 80 } }}>
 
-                    <Logo />
+                   <Logo scrolled={scrolled} />
 
                     {/* Desktop Links & WhatsApp */}
                     <Stack direction="row" spacing={4} alignItems="center" sx={{ display: { xs: 'none', md: 'flex' } }}>
@@ -114,32 +157,34 @@ const Navbar = () => {
                                 onClick={() => handleScroll(item.id)}
                                 underline="none"
                                 sx={{
-                                    color: '#1a1a1a',
+                                    // ADJUSTMENT: Color toggles based on scroll
+                                    color: scrolled ? '#1a1a1a' : '#ffffff',
                                     fontSize: '0.85rem',
                                     fontWeight: 700,
                                     border: 'none',
                                     background: 'none',
                                     cursor: 'pointer',
-                                    transition: '0.3s',
-                                    '&:hover': { color: '#b52740' }
+                                    transition: 'color 0.3s ease',
+                                    // Safety shadow for readability on images
+                                    textShadow: scrolled ? 'none' : '0 1px 2px rgba(0,0,0,0.2)',
+                                    '&:hover': { color: '#B7410E' }
                                 }}
                             >
                                 {item.name}
                             </Link>
                         ))}
 
-                        {/* WhatsApp Icon Button */}
-                        <IconButton 
+                        <IconButton
                             href={whatsappUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            sx={{ 
-                                color: '#25D366', // WhatsApp Green
-                                backgroundColor: 'rgba(37, 211, 102, 0.1)',
-                                '&:hover': { 
-                                    backgroundColor: '#25D366', 
-                                    color: '#fff' 
-                                } 
+                            sx={{
+                                color: '#25D366',
+                                backgroundColor: scrolled ? 'rgba(37, 211, 102, 0.1)' : 'rgba(255, 255, 255, 0.1)',
+                                '&:hover': {
+                                    backgroundColor: '#25D366',
+                                    color: '#fff'
+                                }
                             }}
                         >
                             <WhatsAppIcon fontSize="small" />
@@ -147,8 +192,7 @@ const Navbar = () => {
                     </Stack>
 
                     <Stack direction="row" spacing={1} sx={{ display: { md: 'none' } }}>
-                        {/* Mobile WhatsApp Icon */}
-                        <IconButton 
+                        <IconButton
                             href={whatsappUrl}
                             target="_blank"
                             sx={{ color: '#25D366' }}
@@ -157,7 +201,11 @@ const Navbar = () => {
                         </IconButton>
                         <IconButton
                             onClick={handleDrawerToggle}
-                            sx={{ color: '#1a1a1a' }}
+                            // ADJUSTMENT: Mobile Icon Color toggles based on scroll
+                            sx={{ 
+                                color: scrolled ? '#1a1a1a' : '#ffffff',
+                                transition: 'color 0.3s ease'
+                            }}
                         >
                             <MenuIcon />
                         </IconButton>
@@ -165,7 +213,6 @@ const Navbar = () => {
                 </Toolbar>
             </Container>
 
-            {/* Mobile Drawer */}
             <Drawer
                 anchor="right"
                 open={mobileOpen}
@@ -176,14 +223,14 @@ const Navbar = () => {
             >
                 <Box sx={{ p: 4 }}>
                     <Box sx={{ mb: 6 }}>
-                        <Logo />
+                        <Logo scrolled={scrolled} />
                     </Box>
                     <List sx={{ gap: 2, display: 'flex', flexDirection: 'column' }}>
                         {navLinks.map((item) => (
                             <ListItem key={item.id} disablePadding>
-                                <ListItemButton 
-                                    onClick={() => handleScroll(item.id)} 
-                                    sx={{ 
+                                <ListItemButton
+                                    onClick={() => handleScroll(item.id)}
+                                    sx={{
                                         borderRadius: '12px',
                                         '&:hover': { backgroundColor: 'rgba(181, 39, 64, 0.05)' }
                                     }}

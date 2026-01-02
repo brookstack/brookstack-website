@@ -1,65 +1,13 @@
 'use client';
 
 import React from 'react';
-import { Box, Container, Typography, Button, Stack } from '@mui/material';
-
-const Logo = () => (
-    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-        {/* The Crimson Logo Mark */}
-        <Box
-            sx={{
-                width: 38,
-                height: 38,
-                borderRadius: '12px',
-                backgroundColor: 'var(--accent)',
-                display: 'grid',
-                placeItems: 'center',
-                boxShadow: '0 8px 20px rgba(181, 39, 64, 0.2)',
-            }}
-        >
-            <Box
-                sx={{
-                    width: 16,
-                    height: 16,
-                    borderRadius: '5px',
-                    backgroundColor: 'var(--bg)',
-                    boxShadow: '0 -5px 0 var(--bg), 0 5px 0 var(--bg)',
-                }}
-            />
-        </Box>
-        {/* The Logo Text */}
-        <Box sx={{ display: 'flex', flexDirection: 'column', lineHeight: 1.1 }}>
-            <Typography
-                variant="h6"
-                sx={{
-                    fontWeight: 700,
-                    fontSize: '1.25rem',
-                    letterSpacing: '-0.03em',
-                    color: 'var(--accent)',
-                }}
-            >
-                BROOKSTACK
-            </Typography>
-            <Typography
-                variant="caption"
-                sx={{
-                    fontSize: '0.65rem',
-                    fontWeight: 600,
-                    letterSpacing: '0.2em',
-                    color: 'var(--secondary)',
-                    textTransform: 'uppercase',
-                }}
-            >
-                TECHNOLOGIES
-            </Typography>
-        </Box>
-    </Box>
-);
+import { Box, Container, Typography, Button } from '@mui/material';
 
 const MainSlider = () => {
     return (
         <Box
             component="section"
+            id="home"
             sx={{
                 position: 'relative',
                 minHeight: '100vh',
@@ -67,11 +15,28 @@ const MainSlider = () => {
                 flexDirection: 'column',
                 justifyContent: 'center',
                 overflow: 'hidden',
-                pt: 12, // Space for the navbar
+                // --- BACKGROUND IMAGE CONFIGURATION ---
+                backgroundImage: 'url("/images/itguy.png")',
+                backgroundSize: 'cover',
+                backgroundPosition: 'center',
+                backgroundRepeat: 'no-repeat',
+
+                // Light overlay to ensure black text is legible against the image
+                '&::before': {
+                    content: '""',
+                    position: 'absolute',
+                    top: 0,
+                    left: 0,
+                    right: 0,
+                    bottom: 0,
+                    // backgroundColor: 'rgba(255, 255, 255, 0.45)', 
+                    zIndex: 0,
+                },
+                // pt: 0 because the image should start at the very top
                 pb: 8
             }}
         >
-            {/* Ambient subtle glow sphere */}
+            {/* Ambient subtle glow sphere - moved zIndex up to sit above background */}
             <Box
                 sx={{
                     position: 'absolute',
@@ -80,33 +45,34 @@ const MainSlider = () => {
                     width: 600,
                     height: 600,
                     background: 'radial-gradient(circle, rgba(181, 39, 64, 0.05) 0%, transparent 70%)',
-                    zIndex: -1,
+                    zIndex: 1,
                 }}
             />
 
-            <Container maxWidth="lg">
+            <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 2, pt: 12 }}>
                 <Box sx={{ maxWidth: 900 }}>
                     <Typography
                         variant="h1"
                         sx={{
-                            fontSize: { xs: '2.6rem', md: '4.2rem' },
-                            fontWeight: 700,
-                            lineHeight: 1.1,
+                            fontSize: { xs: '2.5rem', md: '4rem' }, // Slightly larger for impact
+                            fontWeight: 800,
+                            lineHeight: 1.05,
                             mb: 3,
-                            color: 'var(--text-main)',
+                            color: '#ffffff', 
                             letterSpacing: '-0.04em',
                             fontFamily: 'var(--font)',
+                            textShadow: '0 2px 10px rgba(0,0,0,0.3)',
                         }}
-                    >
-                        Building <Box component="span" sx={{ color: 'var(--accent)' }}>Software Systems</Box><br />
-                        That Scale With Precision.
+                    > 
+                    Architecting <Box component="span" sx={{ color: '#B7410E', fontWeight: 800, }}>Software Systems</Box> That Power Business Growth.
                     </Typography>
 
                     <Typography
                         variant="body1"
                         sx={{
                             fontSize: '1.2rem',
-                            color: 'var(--text-muted)',
+                            color: '#fff',
+                            textShadow: '0 2px 10px rgba(0,0,0,0.3)',
                             maxWidth: 550,
                             mb: 5,
                             fontWeight: 400,
@@ -138,8 +104,7 @@ const MainSlider = () => {
                         }}
                         variant="contained"
                         sx={{
-                            // Use a slight linear gradient for a "metallic" high-end feel
-                            background: 'linear-gradient(135deg, #b52740 0%, #961f34 100%)',
+                            background: 'linear-gradient(135deg, #B7410E 0%, #961f34 100%)',
                             color: '#ffffff',
                             padding: '1.1rem 2.8rem',
                             borderRadius: '16px',
@@ -147,11 +112,10 @@ const MainSlider = () => {
                             fontSize: '1rem',
                             textTransform: 'none',
                             position: 'relative',
-                            overflow: 'hidden', // Necessary for the "shine" effect
+                            overflow: 'hidden',
                             transition: 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)',
                             boxShadow: '0 8px 20px rgba(181, 39, 64, 0.25)',
 
-                            // The "Highlight" Overlay
                             '&::after': {
                                 content: '""',
                                 position: 'absolute',
@@ -164,12 +128,12 @@ const MainSlider = () => {
                             },
 
                             '&:hover': {
-                                background: 'linear-gradient(135deg, #c62d49 0%, #b52740 100%)',
-                                transform: 'translateY(-4px)', // Lift effect
-                                boxShadow: '0 15px 35px rgba(181, 39, 64, 0.4)', // Glowing highlight
+                                background: 'linear-gradient(135deg, #c62d49 0%, #B7410E 100%)',
+                                transform: 'translateY(-4px)',
+                                boxShadow: '0 15px 35px rgba(181, 39, 64, 0.4)',
 
                                 '&::after': {
-                                    left: '100%', // Moving shine effect on hover
+                                    left: '100%',
                                 },
                             },
                             '&:active': {

@@ -4,7 +4,7 @@ import { createTheme } from '@mui/material/styles';
 const theme = createTheme({
   palette: {
     primary: {
-      main: '#b52740', // Hardcode here for initial load performance
+      main: '#B7410E', // Hardcode here for initial load performance
     },
     secondary: {
       main: '#b9a052',
