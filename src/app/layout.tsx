@@ -14,9 +14,12 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+// SEO Final: Enhanced metadata for search indexing
 export const metadata: Metadata = {
-  title: "Brookstack Technologies",
-  description: "Precision-engineered software systems",
+  title: "Brookstack Technologies | Software Engineering Nairobi",
+  description: "Mastery in Java, React, Node.js, Go, and Python used for building resilient enterprise systems across Africa.",
+  keywords: ["Software Engineering Nairobi", "Enterprise Systems Kenya", "Java", "React", "Node.js", "Go", "Python"],
+  metadataBase: new URL('https://brookstack.com'),
 };
 
 export default function RootLayout({
@@ -26,8 +29,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${geistSans.variable} ${geistMono.variable}`}>
-        {/* AppRouterCacheProvider prevents style flickering on page load */}
+      {/* antialiased added for cleaner font rendering, font variables preserved */}
+      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         <AppRouterCacheProvider>
           <AppWrapper>
             {children}
