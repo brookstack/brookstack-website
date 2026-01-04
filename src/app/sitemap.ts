@@ -1,6 +1,5 @@
 import { MetadataRoute } from 'next'
 
-// Add this line to allow static export
 export const dynamic = 'force-static'
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -8,7 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     {
       url: 'https://brookstack.com',
       lastModified: new Date(),
-      changeFrequency: 'monthly',
+      changeFrequency: 'daily', 
       priority: 1,
     },
   ]
