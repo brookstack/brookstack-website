@@ -63,7 +63,7 @@ const Services = () => {
                                 letterSpacing: '-0.03em'
                             }}
                         >
-                            Our <Box component="span" sx={{ color: '#B7410E' }}>Expertise</Box>
+                            Our <Box component="span" sx={{ color: '#b52841' }}>Expertise</Box>
                         </Typography>
                     </Stack>
                 </motion.div>
@@ -103,9 +103,9 @@ const Services = () => {
                                         '&:hover': {
                                             transform: 'translateY(-12px)',
                                             borderColor: 'rgba(0,0,0,0.05)',
-                                            borderTopColor: '#B7410E',
+                                            borderTopColor: '#b52841',
                                             boxShadow: '0 30px 60px rgba(183, 65, 14, 0.1)',
-                                            '& .service-title': { color: '#B7410E' }
+                                            '& .service-title': { color: '#b52841' }
                                         },
                                     }}
                                 >

@@ -64,7 +64,7 @@ const MainSlider = () => {
                             textShadow: '0 2px 10px rgba(0,0,0,0.3)',
                         }}
                     > 
-                    Architecting <Box component="span" sx={{ color: '#B7410E', fontWeight: 800, }}>Software Systems</Box> That Power Business Growth.
+                    Architecting <Box component="span" sx={{ color: '#b52841', fontWeight: 800, }}>Software Systems</Box> That Power Business Growth.
                     </Typography>
 
                     <Typography
@@ -104,7 +104,7 @@ const MainSlider = () => {
                         }}
                         variant="contained"
                         sx={{
-                            background: 'linear-gradient(135deg, #B7410E 0%, #961f34 100%)',
+                            background: 'linear-gradient(135deg, #b52841 0%, #961f34 100%)',
                             color: '#ffffff',
                             padding: '1.1rem 2.8rem',
                             borderRadius: '16px',
@@ -128,7 +128,7 @@ const MainSlider = () => {
                             },
 
                             '&:hover': {
-                                background: 'linear-gradient(135deg, #c62d49 0%, #B7410E 100%)',
+                                background: 'linear-gradient(135deg, #c62d49 0%, #b52841 100%)',
                                 transform: 'translateY(-4px)',
                                 boxShadow: '0 15px 35px rgba(181, 39, 64, 0.4)',
 

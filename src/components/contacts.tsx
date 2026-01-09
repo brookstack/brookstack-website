@@ -77,7 +77,7 @@ const Contact = () => {
             </Box>
             <Typography variant="h3" sx={{ fontWeight: 700, mb: 2, color: '#1a1a1a', lineHeight: 1.2 }}>
               Let's build something
-              <Box component="span" sx={{ color: '#B7410E' }}> extraordinary.</Box>
+              <Box component="span" sx={{ color: '#b52841' }}> extraordinary.</Box>
             </Typography>
 
             <Typography variant="body1" sx={{ color: '#5a5a66', mb: 4, fontSize: '1.1rem' }}>
@@ -87,19 +87,19 @@ const Contact = () => {
             <Stack spacing={1}>
               <Stack direction="row" spacing={3} alignItems="center">
                 <Box sx={{ p: 1.5, borderRadius: '12px' }}>
-                  <PhoneIphoneIcon sx={{ color: '#B7410E' }} />
+                  <PhoneIphoneIcon sx={{ color: '#b52841' }} />
                 </Box>
                 <Typography sx={{ color: '#1a1a1a', fontWeight: 600 }}>+254 705266455</Typography>
               </Stack>
               <Stack direction="row" spacing={3} alignItems="center">
                 <Box sx={{ p: 1.5, borderRadius: '12px' }}>
-                  <MailOutlineIcon sx={{ color: '#B7410E' }} />
+                  <MailOutlineIcon sx={{ color: '#b52841' }} />
                 </Box>
                 <Typography sx={{ color: '#1a1a1a', fontWeight: 600 }}>business@brookstack.com</Typography>
               </Stack>
               <Stack direction="row" spacing={3} alignItems="flex-start">
                 <Box sx={{ p: 1.5, borderRadius: '12px' }}>
-                  <LocationOnOutlinedIcon sx={{ color: '#B7410E' }} />
+                  <LocationOnOutlinedIcon sx={{ color: '#b52841' }} />
                 </Box>
                 <Box>
                   <Typography sx={{ color: '#1a1a1a', fontWeight: 600 }}>Head Office</Typography>
@@ -164,7 +164,7 @@ const Contact = () => {
                   disabled={isSubmitting}
                   variant="contained"
                   sx={{
-                    backgroundColor: '#B7410E',
+                    backgroundColor: '#b52841',
                     color: '#fff',
                     py: 2,
                     borderRadius: '15px',
@@ -206,7 +206,7 @@ const Contact = () => {
             color: '#fff',
             fontWeight: 600,
             boxShadow: '0 10px 30px rgba(0,0,0,0.2)',
-            '& .MuiAlert-icon': { color: '#B7410E' } // Vibrant Rust Icon
+            '& .MuiAlert-icon': { color: '#b52841' } // Vibrant Rust Icon
           }}
         >
           Inquiry sent! We'll be in touch shortly.
@@ -222,10 +222,10 @@ const inputStyles = {
     backgroundColor: '#fcfcfc',
     '& fieldset': { borderColor: 'rgba(0,0,0,0.08)' },
     '&:hover fieldset': { borderColor: 'rgba(0,0,0,0.2)' },
-    '&.Mui-focused fieldset': { borderColor: '#B7410E' },
+    '&.Mui-focused fieldset': { borderColor: '#b52841' },
   },
   '& .MuiInputLabel-root': { color: '#888' },
-  '& .MuiFormHelperText-root': { color: '#B7410E', fontWeight: 500 }
+  '& .MuiFormHelperText-root': { color: '#b52841', fontWeight: 500 }
 };
 
 export default Contact;

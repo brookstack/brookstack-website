@@ -60,7 +60,7 @@ const About = () => {
                                     position: 'absolute',
                                     bottom: -30,
                                     right: { xs: 20, md: -30 },
-                                    backgroundColor: '#B7410E',
+                                    backgroundColor: '#b52841',
                                     color: '#fff',
                                     p: 3,
                                     borderRadius: '16px',
@@ -103,7 +103,7 @@ const About = () => {
                                 }}
                             >
                                 Precision
-                                <Box component="span" sx={{ color: '#B7410E' }}> Software.</Box>
+                                <Box component="span" sx={{ color: '#b52841' }}> Software.</Box>
                             </Typography>
 
                             <Typography variant="body1" sx={{ color: '#5a5a66', fontSize: '1.1rem', lineHeight: 1.8 }}>
@@ -117,7 +117,7 @@ const About = () => {
                                 {points.map((point) => (
                                     <Grid size={{ xs: 12, sm: 6 }} key={point}>
                                         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-                                            <CheckCircleOutlineIcon sx={{ color: '#B7410E', fontSize: 20 }} />
+                                            <CheckCircleOutlineIcon sx={{ color: '#b52841', fontSize: 20 }} />
                                             <Typography variant="body2" sx={{ fontWeight: 600, color: '#1a1a1a' }}>
                                                 {point}
                                             </Typography>
@@ -130,8 +130,8 @@ const About = () => {
                                 <Button
                                     variant="outlined"
                                     sx={{
-                                        borderColor: '#B7410E',
-                                        color: '#B7410E',
+                                        borderColor: '#b52841',
+                                        color: '#b52841',
                                         px: 4,
                                         py: 1.5,
                                         borderRadius: '12px',

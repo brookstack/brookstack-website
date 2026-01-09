@@ -12,7 +12,6 @@ export default function Home() {
       <div id="home"><MainSlider /></div>
       <div id="about"><About/></div>
       <div id="solutions"><Services/></div>
-      {/* Case Studies is often a separate page, but we can anchor it to Statistics for now */}
       <div id="case-studies"><Statistics /></div>
       <div id="contact"><Contact /></div>
     </>
