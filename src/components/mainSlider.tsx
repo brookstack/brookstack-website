@@ -54,7 +54,7 @@ const MainSlider = () => {
                     <Typography
                         variant="h1"
                         sx={{
-                            fontSize: { xs: '2.5rem', md: '4rem' }, // Slightly larger for impact
+                            fontSize: { xs: '2.5rem', md: '3rem' }, // Slightly larger for impact
                             fontWeight: 800,
                             lineHeight: 1.05,
                             mb: 3,
@@ -64,7 +64,7 @@ const MainSlider = () => {
                             textShadow: '0 2px 10px rgba(0,0,0,0.3)',
                         }}
                     > 
-                    Architecting <Box component="span" sx={{ color: '#b52841', fontWeight: 800, }}>Software Systems</Box> That Power Business Growth.
+                    Architecting <Box component="span" sx={{ color: '#b52841', fontWeight: 800, }}>Software Systems</Box> that Power Business Growth.
                     </Typography>
 
                     <Typography

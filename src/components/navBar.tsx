@@ -143,10 +143,10 @@ const Navbar = () => {
                             rel="noopener noreferrer"
                             size="small"
                             sx={{
-                                color: '#25D366',
+                                color: '#b52841',
                                 backgroundColor: 'rgba(0, 0, 0, 0.04)',
                                 '&:hover': {
-                                    backgroundColor: '#25D366',
+                                    backgroundColor: '#b52841',
                                     color: '#fff',
                                 }
                             }}
@@ -160,7 +160,7 @@ const Navbar = () => {
                             href={whatsappUrl}
                             target="_blank"
                             size="small"
-                            sx={{ color: '#25D366' }}
+                            sx={{ color: '#b52841' }}
                         >
                             <WhatsAppIcon fontSize="small" />
                         </IconButton>

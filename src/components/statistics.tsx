@@ -9,23 +9,23 @@ import { motion } from 'framer-motion'; // Animation library
 
 const stats = [
   {
-    value: '250+',
+    value: '70+',
     label: 'Cloud Native Systems',
     icon: <StorageIcon sx={{ color: '#b9a052' }} />,
     description: 'Highly resilient software architectures built and deployed across global cloud infrastructures.',
   },
   {
-    value: '65%',
+    value: '75%+',
     label: 'Operational Impact',
     icon: <SpeedIcon sx={{ color: '#b9a052' }} />,
-    description: 'Mean reduction in system latency and operational overhead for global partners.',
+    description: 'Streamlined organizational throughput via automated workflows and reduced manual overhead.'
   },
   {
     value: '12+',
     label: 'Core Technologies',
     icon: <HubIcon sx={{ color: '#b9a052' }} />,
     // Optimized phrasing used here
-    description: 'Mastery in Java, React, Node.js, Go, and Python, used for building resilient systems.',
+    description: 'Expertly building fast, reliable software using modern tools like Java, React, Node.js, Go, and Python.',
   },
   {
     value: 'Zero',
