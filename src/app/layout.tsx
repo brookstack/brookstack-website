@@ -14,10 +14,9 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-// SEO Final: Premier Africa & LinkedIn Optimized Metadata (No Images Version)
 export const metadata: Metadata = {
   title: "Brookstack Technologies | Africa's Premier Software Engineering Firm",
-  description: "The elite choice for enterprise digital transformation in Africa. We architect & engineer resilient enterprise systems and scalable digital products that power business growth across Africa.",
+  description: "The elite choice for enterprise digital transformation in Africa. We architect & engineer resilient enterprise systems and scalable digital products.",
   keywords: [
     "Best software engineering firm Nairobi",
     "Best software engineering firm Kenya",
@@ -31,34 +30,46 @@ export const metadata: Metadata = {
     "Software technology company Nairobi"
   ],
   metadataBase: new URL('https://brookstack.com'),
+  
+  // THIS SECTION DEFINES THE ICON IN YOUR SCREENSHOT
+  icons: {
+    icon: [
+      { url: '/images/logos/favicon.png' }, // This should be your square stack icon
+      { url: '/images/logos/favicon.png', sizes: '32x32', type: 'image/png' },
+      { url: '/images/logos/favicon.png', sizes: '192x192', type: 'image/png' },
+    ],
+    apple: [
+      { url: '/images/logos/favicon.png' }, // For iOS home screens
+    ],
+  },
 
-  // Social Media Optimization (OpenGraph) - Configured for LinkedIn
   openGraph: {
     title: "Brookstack Technologies | Africa's Premier Software Engineering Firm",
-    description: "Expert enterprise software engineering and digital transformation. Building Africa's most resilient digital platforms.",
+    description: "Expert enterprise software engineering. Building Africa's most resilient digital platforms.",
     url: 'https://brookstack.com',
     siteName: 'Brookstack Technologies',
+    images: [
+      {
+        url: '/images/logos/BrookStack2-01.png', 
+        width: 1200,
+        height: 630,
+        alt: 'Brookstack Technologies Logo',
+      },
+    ],
     locale: 'en_US',
     type: 'website',
   },
 
-  // Twitter/X Metadata
   twitter: {
-    card: 'summary', // Changed to 'summary' since we aren't using a large image yet
-    title: "Brookstack Technologies | Africa's Premier Software Engineering Firm",
-    description: "The elite choice for enterprise digital transformation in Africa.",
+    card: 'summary_large_image',
+    title: "Brookstack Technologies",
+    description: "Africa's Premier Software Engineering Firm",
+    images: ['/images/logos/BrookStack2-01.png'],
   },
 
-  // Search Engine Bot Instructions
   robots: {
     index: true,
     follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-snippet': -1,
-      'max-image-preview': 'large',
-    },
   },
 };
 

@@ -46,6 +46,8 @@ const Logo = ({ scrolled }: { scrolled: boolean }) => (
                 flexShrink: 0,
                 transition: 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)',
                 transform: scrolled ? 'scale(0.92)' : 'scale(1)',
+                // Optional: add a shadow when transparent to keep logo legible
+                filter: scrolled ? 'drop-shadow(0 2px 8px rgba(0,0,0,0.5))' : 'none',
             }}
         />
     </Box>
@@ -57,7 +59,7 @@ const Navbar = () => {
 
     useEffect(() => {
         const handleNavbarScroll = () => {
-            setScrolled(window.scrollY > 20);
+            setScrolled(window.scrollY > 50); // Threshold for transparency
         };
 
         window.addEventListener('scroll', handleNavbarScroll);
@@ -91,10 +93,12 @@ const Navbar = () => {
             position="fixed"
             elevation={0}
             sx={{
-                backgroundColor: scrolled ? 'rgba(255, 255, 255, 0.98)' : 'rgba(255, 255, 255, 0.9)',
-                backdropFilter: 'blur(12px)',
-                borderBottom: '1px solid rgba(0,0,0,0.06)',
-                transition: 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)',
+                // LOGIC REVERSED: 
+                // Initially White (#ffffff) -> Becomes Semi-Transparent (0.2) on scroll
+                backgroundColor: scrolled ? 'rgba(255, 255, 255, 0.2)' : '#ffffff',
+                backdropFilter: scrolled ? 'blur(12px)' : 'none',
+                borderBottom: scrolled ? 'none' : '1px solid rgba(0,0,0,0.06)',
+                transition: 'all 0.5s cubic-bezier(0.4, 0, 0.2, 1)',
                 zIndex: 1100,
             }}
         >
@@ -103,7 +107,7 @@ const Navbar = () => {
                     disableGutters 
                     sx={{ 
                         justifyContent: 'space-between', 
-                        height: { xs: scrolled ? 60 : 65, md: scrolled ? 65 : 70 },
+                        height: { xs: scrolled ? 60 : 65, md: scrolled ? 65 : 75 },
                         transition: 'height 0.4s ease'
                     }}
                 >
@@ -122,7 +126,7 @@ const Navbar = () => {
                                 onClick={() => handleScroll(item.id)}
                                 underline="none"
                                 sx={{
-                                    // Text is always black because the bar is always white
+                                    // Text logic flipped: Black on white top, White on transparent scroll
                                     color: '#000000',
                                     fontSize: '0.85rem',
                                     fontWeight: 600,
@@ -130,6 +134,7 @@ const Navbar = () => {
                                     background: 'none',
                                     cursor: 'pointer',
                                     transition: 'color 0.3s ease',
+                                    textShadow: scrolled ? '0 1px 4px rgba(0,0,0,0.6)' : 'none',
                                     '&:hover': { color: '#B7410E' }
                                 }}
                             >
@@ -143,8 +148,8 @@ const Navbar = () => {
                             rel="noopener noreferrer"
                             size="small"
                             sx={{
-                                color: '#b52841',
-                                backgroundColor: 'rgba(0, 0, 0, 0.04)',
+                                color: scrolled ? '#ffffff' : '#b52841',
+                                backgroundColor: scrolled ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.04)',
                                 '&:hover': {
                                     backgroundColor: '#b52841',
                                     color: '#fff',
@@ -160,13 +165,13 @@ const Navbar = () => {
                             href={whatsappUrl}
                             target="_blank"
                             size="small"
-                            sx={{ color: '#b52841' }}
+                            sx={{ color: scrolled ? '#ffffff' : '#b52841' }}
                         >
                             <WhatsAppIcon fontSize="small" />
                         </IconButton>
                         <IconButton
                             onClick={handleDrawerToggle}
-                            sx={{ color: '#000000' }}
+                            sx={{ color: scrolled ? '#ffffff' : '#000000' }}
                         >
                             <MenuIcon />
                         </IconButton>
