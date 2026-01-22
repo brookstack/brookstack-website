@@ -13,7 +13,7 @@ export default function Home() {
       <div id="about"><About/></div>
       <div id="solutions"><Services/></div>
       <div id="case-studies"><Statistics /></div>
-      <div id="contact"><Contact /></div>
+      <Contact />
     </>
   );
 }

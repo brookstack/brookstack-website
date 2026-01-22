@@ -16,13 +16,14 @@ import {
 } from '@mui/material';
 import MenuIcon from '@mui/icons-material/Menu';
 import WhatsAppIcon from '@mui/icons-material/WhatsApp';
+import { useRouter, usePathname } from 'next/navigation'; // Import navigation hooks
 
 const navLinks = [
-    { name: 'Home', id: 'home' },
-    { name: 'About Us', id: 'about' },
-    { name: 'Solutions', id: 'solutions' },
-    { name: 'Case Studies', id: 'case-studies' },
-    { name: 'Contact Us', id: 'contact' }
+    { name: 'Home', id: 'home', type: 'scroll' },
+    { name: 'About Us', id: 'about', type: 'scroll' },
+    { name: 'Solutions', id: 'solutions', type: 'scroll' },
+    { name: 'Case Studies', id: 'case-studies', type: 'scroll' },
+    { name: 'Contact Us', id: '/contacts', type: 'path' } // Set to your new page path
 ];
 
 const Logo = ({ scrolled }: { scrolled: boolean }) => (
@@ -46,7 +47,6 @@ const Logo = ({ scrolled }: { scrolled: boolean }) => (
                 flexShrink: 0,
                 transition: 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)',
                 transform: scrolled ? 'scale(0.92)' : 'scale(1)',
-                // Optional: add a shadow when transparent to keep logo legible
                 filter: scrolled ? 'drop-shadow(0 2px 8px rgba(0,0,0,0.5))' : 'none',
             }}
         />
@@ -56,10 +56,12 @@ const Logo = ({ scrolled }: { scrolled: boolean }) => (
 const Navbar = () => {
     const [mobileOpen, setMobileOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
+    const router = useRouter();
+    const pathname = usePathname();
 
     useEffect(() => {
         const handleNavbarScroll = () => {
-            setScrolled(window.scrollY > 50); // Threshold for transparency
+            setScrolled(window.scrollY > 50);
         };
 
         window.addEventListener('scroll', handleNavbarScroll);
@@ -68,22 +70,33 @@ const Navbar = () => {
 
     const handleDrawerToggle = () => setMobileOpen(!mobileOpen);
 
-    const handleScroll = (id: string) => {
-        const element = document.getElementById(id);
-        if (element) {
-            const offset = 70; 
-            const bodyRect = document.body.getBoundingClientRect().top;
-            const elementRect = element.getBoundingClientRect().top;
-            const elementPosition = elementRect - bodyRect;
-            const offsetPosition = elementPosition - offset;
+    const handleNavigation = (item: typeof navLinks[0]) => {
+        if (item.type === 'path') {
+            // If it's a separate page, navigate there
+            router.push(item.id);
+        } else {
+            // If it's a scroll link
+            if (pathname !== '/') {
+                // If we aren't on the home page, go home first then scroll
+                router.push(`/#${item.id}`);
+            } else {
+                // If already on home page, scroll smoothly
+                const element = document.getElementById(item.id);
+                if (element) {
+                    const offset = 70; 
+                    const bodyRect = document.body.getBoundingClientRect().top;
+                    const elementRect = element.getBoundingClientRect().top;
+                    const elementPosition = elementRect - bodyRect;
+                    const offsetPosition = elementPosition - offset;
 
-            window.scrollTo({
-                top: offsetPosition,
-                behavior: 'smooth'
-            });
-
-            setMobileOpen(false);
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            }
         }
+        setMobileOpen(false);
     };
 
     const whatsappUrl = "https://wa.me/254711927833";
@@ -93,8 +106,6 @@ const Navbar = () => {
             position="fixed"
             elevation={0}
             sx={{
-                // LOGIC REVERSED: 
-                // Initially White (#ffffff) -> Becomes Semi-Transparent (0.2) on scroll
                 backgroundColor: scrolled ? 'rgba(255, 255, 255, 0.2)' : '#ffffff',
                 backdropFilter: scrolled ? 'blur(12px)' : 'none',
                 borderBottom: scrolled ? 'none' : '1px solid rgba(0,0,0,0.06)',
@@ -123,11 +134,11 @@ const Navbar = () => {
                             <Link
                                 key={item.id}
                                 component="button"
-                                onClick={() => handleScroll(item.id)}
+                                onClick={() => handleNavigation(item)}
                                 underline="none"
                                 sx={{
-                                    // Text logic flipped: Black on white top, White on transparent scroll
-                                    color: '#000000',
+                                    // Make text white on transparent scroll for visibility
+                                    color: scrolled ? '#ffffff' : '#000000',
                                     fontSize: '0.85rem',
                                     fontWeight: 600,
                                     border: 'none',
@@ -160,6 +171,7 @@ const Navbar = () => {
                         </IconButton>
                     </Stack>
 
+                    {/* Mobile Menu */}
                     <Stack direction="row" spacing={1} sx={{ display: { md: 'none' } }}>
                         <IconButton
                             href={whatsappUrl}
@@ -200,7 +212,7 @@ const Navbar = () => {
                         {navLinks.map((item) => (
                             <ListItem key={item.id} disablePadding>
                                 <ListItemButton
-                                    onClick={() => handleScroll(item.id)}
+                                    onClick={() => handleNavigation(item)}
                                     sx={{
                                         borderRadius: '8px',
                                         py: 1.5
