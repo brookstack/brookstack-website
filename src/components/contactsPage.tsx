@@ -76,7 +76,7 @@ const ContactSection = () => {
                         <Link underline="hover" color="inherit" href="/" sx={{ fontSize: '0.9rem' }}>
                             Home
                         </Link>
-                        <Typography sx={{ fontSize: '0.9rem', fontWeight: 600 }}>
+                        <Typography sx={{ fontSize: '0.5rem', fontWeight: 600 }}>
                             Contact Us
                         </Typography>
                     </Breadcrumbs>

@@ -3,7 +3,8 @@
 import React from 'react';
 import {
     Box, Container, Typography, Button, Stack,
-    Grid, AvatarGroup, Avatar
+    Grid, AvatarGroup, Avatar,
+    Link
 } from '@mui/material';
 import { motion } from 'framer-motion';
 import CallMadeIcon from '@mui/icons-material/CallMade';
@@ -53,8 +54,8 @@ const BrookStackLandingPage = () => {
                                 letterSpacing: '-0.04em',
                                 textShadow: '0 4px 15px rgba(0,0,0,0.6)'
                             }}>
-                                Modern Digital <Box component="span" sx={{ color: COLORS.crimson }}>Technology </Box><br></br>
-                                Built for Generations
+                                Engineering <Box component="span" sx={{ color: COLORS.crimson }}>Systems </Box><br></br>
+                                Powering Modern Enterprises
                             </Typography>
 
                             <Typography sx={{
@@ -74,7 +75,10 @@ const BrookStackLandingPage = () => {
                                 spacing={2}
                                 sx={{ justifyContent: { xs: 'center', md: 'flex-start' } }}
                             >
-                                <Button variant="contained" sx={{
+                                <Button 
+                                    component={Link}
+                                    href='/services'
+                                    variant="contained" sx={{
                                     bgcolor: COLORS.crimson,
                                     borderRadius: '100px',
                                     px: 4,
@@ -86,7 +90,10 @@ const BrookStackLandingPage = () => {
                                 }}>
                                     Our Solutions
                                 </Button>
-                                <Button variant="outlined" sx={{
+                                <Button 
+                                    component= {Link}
+                                    href='/services'
+                                    variant="outlined" sx={{
                                     color: '#fff',
                                     borderColor: 'rgba(255,255,255,0.4)',
                                     borderRadius: '100px',
@@ -94,6 +101,7 @@ const BrookStackLandingPage = () => {
                                     textTransform: 'none',
                                     backdropFilter: 'blur(10px)',
                                     '&:hover': { borderColor: '#fff' }
+                                    
                                 }}>
                                     Explore Projects →
                                 </Button>
