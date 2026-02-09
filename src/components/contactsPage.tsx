@@ -8,8 +8,10 @@ import {
     Button,
     Stack,
     Link,
-    Grid 
+    Grid, 
+    Breadcrumbs
 } from '@mui/material';
+import NavigateNextIcon from '@mui/icons-material/NavigateNext';
 import { motion, Variants } from 'framer-motion';
 import ChatIcon from '@mui/icons-material/Chat';
 import WhatsAppIcon from '@mui/icons-material/WhatsApp';
@@ -39,11 +41,52 @@ const cardVariants: Variants = {
 const ContactSection = () => {
     return (
         <Box sx={{ width: '100%', position: 'relative', overflow: 'hidden', bgcolor: '#fff' }}>
+               {/* 1. HERO BANNER */}
+               <Box
+                sx={{
+                    height: '300px',
+                    position: 'relative',
+                    backgroundImage: `url('https://images.unsplash.com/photo-1522071820081-009f0129c71c')`,
+                    backgroundSize: 'cover',
+                    backgroundPosition: 'center',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    color: '#fff',
+                    '&::before': {
+                        content: '""',
+                        position: 'absolute',
+                        top: 0,
+                        left: 0,
+                        width: '100%',
+                        height: '100%',
+                        bgcolor: 'rgba(31, 31, 33, 0.85)',
+                        zIndex: 1,
+                    },
+                }}
+            >
+                <Box sx={{ position: 'relative', zIndex: 2, textAlign: 'center' }}>
+                    <Typography variant="h3" sx={{ fontWeight: 700, mb: 1 }}>
+                        Contact Us
+                    </Typography>
+                    <Breadcrumbs
+                        separator={<NavigateNextIcon fontSize="small" sx={{ color: '#fff' }} />}
+                        sx={{ display: 'flex', justifyContent: 'center', '& .MuiBreadcrumbs-li': { color: '#fff' } }}
+                    >
+                        <Link underline="hover" color="inherit" href="/" sx={{ fontSize: '0.9rem' }}>
+                            Home
+                        </Link>
+                        <Typography sx={{ fontSize: '0.9rem', fontWeight: 600 }}>
+                            Contact Us
+                        </Typography>
+                    </Breadcrumbs>
+                </Box>
+            </Box>
             {/* 1. Hero Section */}
             <Box
                 sx={{
                     background: '#f2e7d5ff',
-                    pt: { xs: 10, md: 14 },
+                    pt: { xs: 10, md: 5 },
                     pb: { xs: 15, md: 22 },
                     position: 'relative'
                 }}
@@ -71,7 +114,6 @@ const ContactSection = () => {
                                 >
                                     We're here to help 24/7
                                 </Typography>
-
                                 <Typography sx={{ fontSize: { xs: '1rem', md: '1.15rem' }, color: '#374151', lineHeight: 1.6, maxWidth: '750px', mb: 0 }}>
                                     Our tech team is ready and happy to help you, whether you need a quick technical fix or a dedicated partner to build your next big tech solution together.
                                 </Typography>
@@ -86,7 +128,6 @@ const ContactSection = () => {
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ duration: 0.8, delay: 0.2 }}
                     src="/images/contact-person.png"
-                    alt="Support Guide"
                     sx={{
                         display: { xs: 'none', md: 'block' },
                         position: 'absolute',
