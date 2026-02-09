@@ -2,8 +2,8 @@ import Image from "next/image";
 import styles from "./page.module.css";
 import MainSlider from "@/components/mainSlider";
 import Statistics from "@/components/statistics";
-import Services from "@/components/services";
-import Contact from "@/components/contacts";
+import Services from "@/components/servicesTab";
+import Contact from "@/components/contactsTab";
 import AboutPage from "@/components/aboutUsPage";
 
 export default function Home() {

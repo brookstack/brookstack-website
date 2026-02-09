@@ -5,7 +5,7 @@ import { motion } from 'framer-motion';
 
 const serviceData = [
     {
-        title: 'Enterprise Systems Engineering9999',
+        title: 'Enterprise Systems Engineering',
         description: 'Architecting high-performance, mission-critical systems engineered for global scalability.',
     },
     {

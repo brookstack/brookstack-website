@@ -46,7 +46,7 @@ const ContactSection = () => {
                 sx={{
                     height: '300px',
                     position: 'relative',
-                    backgroundImage: `url('https://images.unsplash.com/photo-1522071820081-009f0129c71c')`,
+                    backgroundImage: `url('/images/engteam.jpg')`,
                     backgroundSize: 'cover',
                     backgroundPosition: 'center',
                     display: 'flex',

@@ -17,61 +17,61 @@ import {
 import NavigateNextIcon from '@mui/icons-material/NavigateNext';
 import { motion } from 'framer-motion';
 import PlayArrowIcon from '@mui/icons-material/PlayArrow';
-import TerminalIcon from '@mui/icons-material/Terminal';
-import StorageIcon from '@mui/icons-material/Storage';
+import SettingsSuggestIcon from '@mui/icons-material/SettingsSuggest';
+import CodeIcon from '@mui/icons-material/Code';
 import CloudQueueIcon from '@mui/icons-material/CloudQueue';
+import RouterIcon from '@mui/icons-material/Router';
+import HeadsetIcon from '@mui/icons-material/Headset';
 import SecurityIcon from '@mui/icons-material/Security';
-import IntegrationInstructionsIcon from '@mui/icons-material/IntegrationInstructions';
-import SensorsIcon from '@mui/icons-material/Sensors';
 
 const BrookStackServicesPage = () => {
     const theme = useTheme();
     const isMobile = useMediaQuery(theme.breakpoints.down('md'));
-    const BRAND_LIME = '#b9a052';
-    const DEEP_NAVY = '#0f2721';
+    const BRAND_LIME = '#b52841';
+    const DEEP_NAVY = '#fff';
 
     const coreServices = [
         {
-            title: "Managed IT Services",
-            category: "Management",
-            desc: "Proactive monitoring and maintenance of your technical ecosystem to ensure 99.9% uptime.",
-            icon: <TerminalIcon />,
-            image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b"
+            title: "Full-Stack Software Engineering",
+            category: "Development",
+            desc: "Building high-performance web and mobile platforms that bridge elite engineering with premium design.",
+            icon: <CodeIcon />,
+            image: "/images/engineer.jpeg"
         },
         {
-            title: "Cloud Architecture",
+            title: "Enterprise Digital Transformation",
+            category: "Strategy",
+            desc: "Architecting the roadmap for your enterprise to evolve through modern tech and streamlined digital workflows.",
+            icon: <SettingsSuggestIcon />,
+            image: "/images/transform.jpg"
+        },
+        {
+            title: "Cloud & Domain Ecosystems",
             category: "Infrastructure",
-            desc: "Designing scalable, serverless environments built on AWS and Azure for global performance.",
+            desc: "Engineering the resilient cloud foundations and secure domain architectures that power your global presence.",
             icon: <CloudQueueIcon />,
-            image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa"
+            image: "/images/cloud2.jpg"
         },
         {
-            title: "Cybersecurity Audits",
+            title: "Managed Network Architecture",
+            category: "Connectivity",
+            desc: "Designing unbreakable, high-speed networks and IT environments for seamless, secure enterprise operations.",
+            icon: <RouterIcon />, // Import from '@mui/icons-material/Router'
+            image: "/images/network1.webp"
+        },
+        {
+            title: "Omni-Channel Support Systems",
+            category: "Operations",
+            desc: "Deploying intelligent, scalable call center and communication hubs to modernize your customer engagement.",
+            icon: <HeadsetIcon />, // Import from '@mui/icons-material/Headset'
+            image: "/images/callcenter.jpg"
+        },
+        {
+            title: "Cyber-Security & Resilliance",
             category: "Security",
-            desc: "Hardening your digital perimeter with advanced encryption and continuous penetration testing.",
+            desc: "Hardening your digital perimeter with advanced encryption and proactive threat detection to protect your assets.",
             icon: <SecurityIcon />,
-            image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b"
-        },
-        {
-            title: "Managed IT Services",
-            category: "Management",
-            desc: "Proactive monitoring and maintenance of your technical ecosystem to ensure 99.9% uptime.",
-            icon: <TerminalIcon />,
-            image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b"
-        },
-        {
-            title: "Cloud Architecture",
-            category: "Infrastructure",
-            desc: "Designing scalable, serverless environments built on AWS and Azure for global performance.",
-            icon: <CloudQueueIcon />,
-            image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa"
-        },
-        {
-            title: "Cybersecurity Audits",
-            category: "Security",
-            desc: "Hardening your digital perimeter with advanced encryption and continuous penetration testing.",
-            icon: <SecurityIcon />,
-            image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b"
+            image: "/images/cybersec2.jpg"
         }
     ];
 
@@ -82,7 +82,7 @@ const BrookStackServicesPage = () => {
                 sx={{
                     height: '300px',
                     position: 'relative',
-                    backgroundImage: `url('https://images.unsplash.com/photo-1522071820081-009f0129c71c')`,
+                    backgroundImage: `url('/images/engteam.jpg')`,
                     backgroundSize: 'cover',
                     backgroundPosition: 'center',
                     display: 'flex',
@@ -124,7 +124,7 @@ const BrookStackServicesPage = () => {
                 <Container maxWidth="lg">
                     <Box sx={{ maxWidth: '800px' }}>
                         <Typography  sx={{ fontWeight: 700, fontSize: { xs: '1.8rem', md: '2.5rem' }, mt: 2, mb: 3, color: '#111', lineHeight: 1.1 }}>
-                            Scalable Tech Solutions 
+                        Built to Scale. Engineered to Last
                         </Typography>
                         <Typography sx={{ fontSize: '1.2rem', color: '#4b5563', mb: 5, lineHeight: 1.6 }}>
                             We provide the technical muscle and architectural foresight required to build, secure, and scale high-impact digital products.
@@ -177,7 +177,7 @@ const BrookStackServicesPage = () => {
                                                 <PlayArrowIcon sx={{ color: BRAND_LIME, fontSize: '2.5rem' }} />
                                             </Box>
                                             <Box>
-                                                <Typography variant="h5" sx={{ fontWeight: 900, color: DEEP_NAVY, mb: 1 }}>
+                                                <Typography variant="h5" sx={{ fontWeight: 900, color: "#111", mb: 1 }}>
                                                     {service.title}
                                                 </Typography>
                                                 <Typography variant="body2" sx={{ color: '#666', lineHeight: 1.7 }}>
@@ -191,7 +191,7 @@ const BrookStackServicesPage = () => {
                         </Grid>
                         <Stack direction={{ xs: 'column', sm: 'row', }} spacing={2}>
                             <Button variant="contained" sx={{ bgcolor: '#111', color: '#fff', px: 5, py: 2, borderRadius: '40px', fontWeight: 700, textTransform: 'none' }}>
-                                Book a Tech Audit
+                                Request a Service
                             </Button>
                             <Button variant="outlined" sx={{ borderColor: '#111', color: '#111', px: 5, py: 2, borderRadius: '40px', fontWeight: 700, textTransform: 'none' }}>
                                 View Case Studies

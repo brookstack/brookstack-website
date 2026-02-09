@@ -31,7 +31,7 @@ const AboutBrookstack = () => {
                 sx={{
                     height: '300px',
                     position: 'relative',
-                    backgroundImage: `url('https://images.unsplash.com/photo-1522071820081-009f0129c71c')`,
+                    backgroundImage: `url('/images/engteam.jpg')`,
                     backgroundSize: 'cover',
                     backgroundPosition: 'center',
                     display: 'flex',
@@ -122,7 +122,7 @@ const AboutBrookstack = () => {
                             <Grid size={{ xs: 12, sm: 7 }}>
                                 <Box
                                     component="img"
-                                    src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f"
+                                    src="/images/tech3.jpg"
                                     sx={{ width: '100%', height: 320, objectFit: 'cover', borderRadius: 6 }}
                                 />
                                 <Typography variant="body2" sx={{ mt: 3, color: 'text.secondary', lineHeight: 1.8 }}>
@@ -132,7 +132,7 @@ const AboutBrookstack = () => {
                             <Grid size={{ xs: 12, sm: 5 }}>
                                 <Box
                                     component="img"
-                                    src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2"
+                                    src="/images/nairobi.jpg"
                                     sx={{ width: '100%', height: 480, objectFit: 'cover', borderRadius: '50px 50px 50px 0px' }}
                                 />
                             </Grid>
@@ -148,7 +148,7 @@ const AboutBrookstack = () => {
                         <Grid size={{ xs: 12, md: 6 }}>
                             <Box
                                 component="img"
-                                src="https://images.unsplash.com/photo-1556761175-b413da4baf72"
+                                src="/images/tech1.jpg"
                                 sx={{ width: '100%', borderRadius: '40px 40px 0 40px', boxShadow: '0 20px 40px rgba(0,0,0,0.1)' }}
                             />
                         </Grid>
@@ -175,7 +175,7 @@ const AboutBrookstack = () => {
                                 </Box>
                                 <Box
                                     component="img"
-                                    src="https://images.unsplash.com/photo-1519389950473-47ba0277781c"
+                                    src="/images/tech6.jpg"
                                     sx={{ width: 220, height: 150, objectFit: 'cover', borderRadius: 4 }}
                                 />
                             </Box>
@@ -184,9 +184,9 @@ const AboutBrookstack = () => {
 
                     <Grid container spacing={4} sx={{ mt: 8 }}>
                         {[
-                            { title: 'Technical Audit', icon: <TargetIcon />, desc: 'Deconstructing architecture to identify bottlenecks and performance.' },
-                            { title: 'Rapid Development', icon: <VisionIcon />, desc: 'Elite engineers building with high-transparency sprints and CI/CD.' },
-                            { title: 'Strategic Advisory', icon: <AwardIcon />, desc: 'World-class tech leadership to guide your enterprise scaling.' }
+                            { title: 'Our Team', icon: <TargetIcon />, desc: 'A dependable team of senior engineers with the experience to handle big projects and the capacity to grow alongside your business..' },
+                            { title: 'Our Tech', icon: <VisionIcon />, desc: 'We build fast, reliable software that stays stable as you grow, ensuring your technology never slows down your success.' },
+                            { title: 'Our Edge', icon: <AwardIcon />, desc: 'Our advantage is simple: we work faster and keep you fully in the loop, turning your ideas into finished products without the usual delays.' }
                         ].map((item, index) => (
                             <Grid size={{ xs: 12, md: 4 }} key={index}>
                                 <Box sx={{ display: 'flex', gap: 2 }}>
